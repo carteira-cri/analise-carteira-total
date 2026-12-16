@@ -416,8 +416,7 @@ window.__HOMOLOG__ = {"sb": {"url": "https://baozucyjkoyuqqbqcoae.supabase.co", 
   <section id="fdc" class="pg">
     <div class="sh"><h2>Fluxo de caixa</h2><p>FdC consolidado (geral) · Dez/26 a Mar/27 · modelo, valores a preencher</p></div>
     <div class="estm" id="fdcAbas" style="margin-bottom:12px"><button data-a="f" class="on">Fluxo de caixa</button><button data-a="c">VGV Estoque + Saldo CL − Custo a Incorrer − VN</button></div>
-    <div id="fdcAbaF"><div class="card"><div class="dt" style="overflow-x:hidden"><table class="fdct" id="tFdc"></table></div>
-      <div class="fdcp" id="fdcPrem"></div></div></div>
+    <div id="fdcAbaF"><div class="card"><div class="dt" style="overflow-x:hidden"><table class="fdct" id="tFdc"></table></div></div></div>
     <div id="fdcAbaC" style="display:none"><div class="card" id="cobCalc"></div></div>
   </section>
 </main>
@@ -1309,8 +1308,9 @@ function reclassTodos(){ const vis=new Set(), walk=b=>{if(!b||vis.has(b)) return
 // saldo inicial de Dez/26 = fluxo acumulado de Nov/26 (R$ 1.427.573,61), só no Total Geral; cada mês seguinte começa
 // com o acumulado do mês anterior (Ander, 2026-12-15)
 // Cessão de Carteira: entrada de R$ 95.327.501,52 em Dez/26 (Ander, 2026-12-15)
-const FDC={meses:["2026-12","2027-01","2027-02","2027-03"],dados:{ces:{ent:[95327501.52,null,null,null]},// Recorrentes: só ENTRADAS da FdC-Consolidado (Geral) linha 5 da planilha FdC-06.26 (Ander, 2026-12-15)
-    rec:{ent:[2382012.43,12312201.76,1293415.55,982607.98]},nn:{},
+const FDC={meses:["2026-12","2027-01","2027-02","2027-03"],dados:{ces:{ent:[95327501.52,null,null,null]},
+    // Recorrentes (Ander, 2026-12-16): soma por mês das colunas Dez/26–Mar/27 de FluxoTrimestre27_Amort.xlsx (coluna Total ignorada)
+    rec:{ent:[160361780.31,0,0,28970700.92],sai:[0,1,2,3].map(i=>-6085051.95*Math.pow(1.05,i))},nn:{},   // saída Dez/26 informada pelo Ander; Jan–Mar = mês anterior + 5% (Ander, 2026-12-16)
     // amortização de cotas: FIDC.ARI_FdC-06.26-Revisado.xlsx, aba FdC-Amortização (Ander, 2026-12-15)
     amort:{sai:[-23110302.69,-23467048.17,-23792850.79,-24197236.53]},
     desp:{sai:[-5000000,-5000000,-5000000,-5000000]}},  // despesas do fundo: R$ 5 mi por mês (Ander, 2026-12-15)
@@ -1357,8 +1357,7 @@ function fdcRender(){
     bloco("Cessão de Carteira",ces,"",["ent","acu"])+sep("+")+bloco("Recorrentes",rec)+sep("+")+bloco("Novos Negócios",nn)+sep("=")+bloco("Total Operações",op,"tot")+sep("+")+
     bloco("Amortização de Cotas",am)+sep("+")+bloco("Despesas Fundo",de)+sep("=")+bloco("Total Geral",ge,"geral")+
     `<tbody><tr class="pl"><td colspan="2">PL Projetado (R$ mi)</td><td class="n"></td>${M.map(()=>'<td class="n vz">–</td>').join("")}</tr></tbody>`;
-  const p=document.getElementById("fdcPrem");
-  if(p) p.innerHTML=`<h4>Premissas — despesa do fundo</h4><table>${FDC.prem.map(([k,v])=>`<tr><td>${esc(k)}</td><td class="n">${v==null?"–":esc(v)}</td></tr>`).join("")}</table>`;
+  // quadro "Premissas — despesa do fundo" removido (Ander, 2026-12-16)
 }
 function tabelaOps(){
   const cols=[
